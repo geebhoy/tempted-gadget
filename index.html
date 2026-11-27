@@ -600,7 +600,7 @@
           imageSource: exactImage ? exactImage.source : "",
           imageCredit: exactImage ? exactImage.credit : `Representative image · exact model photo not verified`,
           alt: exactImage ? `Product image of ${name}` : `Representative image for ${name}; exact model photo not verified`,
-          details: [details, badge, note].filter(Boolean).join(" · ")
+          details: [details, note].filter(Boolean).join(" · ")
         });
       });
     }
@@ -887,7 +887,7 @@
       }
       productGrid.innerHTML = shown.map((product, index) => `
         <article class="product-card" style="animation-delay:${Math.min(index * 45, 225)}ms">
-          <div class="product-visual${product.family === "Phones" ? " phone-visual" : ""}"><img src="${product.image}" alt="${product.alt}" loading="lazy">${product.imageSource ? `<a class="image-credit" href="${product.imageSource}" target="_blank" rel="noopener noreferrer">Image: ${product.imageCredit}</a>` : `<span class="image-credit">${product.imageCredit}</span>`}<span class="condition-badge" title="${conditionLabel(product)}">${conditionBadgeLabel(product)}</span><span class="product-badge">${product.badge}</span><button class="favorite${favorites.has(product.id) ? " selected" : ""}" type="button" data-favorite="${product.id}" aria-label="${favorites.has(product.id) ? "Remove" : "Add"} ${product.name} ${favorites.has(product.id) ? "from" : "to"} favourites" aria-pressed="${favorites.has(product.id)}">${favorites.has(product.id) ? "♥" : "♡"}</button><button class="quick-view-button" type="button" data-view="${product.id}" aria-label="Quick view ${product.name}">Quick view</button></div>
+          <div class="product-visual${product.family === "Phones" ? " phone-visual" : ""}"><img src="${product.image}" alt="${product.alt}" loading="lazy">${product.imageSource ? `<a class="image-credit" href="${product.imageSource}" target="_blank" rel="noopener noreferrer">Image: ${product.imageCredit}</a>` : `<span class="image-credit">${product.imageCredit}</span>`}<span class="condition-badge" title="${conditionLabel(product)}">${conditionBadgeLabel(product)}</span><button class="favorite${favorites.has(product.id) ? " selected" : ""}" type="button" data-favorite="${product.id}" aria-label="${favorites.has(product.id) ? "Remove" : "Add"} ${product.name} ${favorites.has(product.id) ? "from" : "to"} favourites" aria-pressed="${favorites.has(product.id)}">${favorites.has(product.id) ? "♥" : "♡"}</button><button class="quick-view-button" type="button" data-view="${product.id}" aria-label="Quick view ${product.name}">Quick view</button></div>
           <div class="product-info"><div class="product-category">${product.type}</div><div class="product-title-row"><h3 class="product-title">${product.name}</h3>${product.rating ? `<span class="rating">★ ${product.rating}</span>` : ""}</div><p class="product-details">${product.details || conditionLabel(product)}</p><div class="product-bottom"><div><span class="price">${product.price === null ? "Price on request" : formatNaira(product.price)}</span>${product.oldPrice ? `<span class="old-price">${formatNaira(product.oldPrice)}</span>` : ""}</div>${product.price === null ? `<a class="add-button" href="https://wa.me/2348083738162?text=${encodeURIComponent(`Hi Tempted Gadgets, please confirm the price for ${product.name} (${product.details}).`)}" target="_blank" rel="noopener noreferrer">Ask price ↗</a>` : `<button class="add-button" type="button" data-add="${product.id}">Add to bag +</button>`}</div></div>
         </article>`).join("");
     }
